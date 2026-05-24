@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSIS SMK Ihsanniat Ngoro Jombang</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cb:#050810;--cd:#0a0f1e;--cp:#0d1529;
+  --cc:#00f5ff;--cpk:#ff006e;--cy:#f5ff00;
+  --cpu:#7b2ff7;--cg:#00ff88;--co:#ff6b00;
+  --tp:#e0f0ff;--ts:#7baac8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cb);color:var(--tp);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.012) 2px,rgba(0,245,255,0.012) 4px);pointer-events:none;z-index:9998;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;width:100%;background:rgba(5,8,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--cc);z-index:2000;box-shadow:0 0 30px rgba(0,245,255,0.15);}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:60px;}
+.nav-logo{font-family:'Orbitron';font-size:15px;font-weight:900;color:var(--cc);text-shadow:0 0 20px var(--cc);letter-spacing:2px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.nav-logo span{color:var(--cpk);}
+.logo-badge{width:34px;height:34px;background:linear-gradient(135deg,var(--cc),var(--cpu));border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.nav-links a{padding:7px 11px;font-family:'Rajdhani';font-size:12px;font-weight:700;color:var(--ts);text-decoration:none;letter-spacing:1px;border:1px solid transparent;border-radius:3px;transition:all 0.2s;text-transform:uppercase;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--cc);border-color:var(--cc);background:rgba(0,245,255,0.07);text-shadow:0 0 8px var(--cc);}
+.nav-hamburger{display:none;background:none;border:1px solid var(--cc);color:var(--cc);padding:6px 10px;cursor:pointer;font-size:18px;border-radius:3px;}
+
+/* MOBILE NAV */
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(5,8,16,0.98);border-bottom:1px solid var(--cc);z-index:1999;padding:12px;flex-direction:column;gap:4px;}
+.nav-mobile.open{display:flex;}
+.nav-mobile a{padding:10px 16px;font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--ts);text-decoration:none;letter-spacing:1px;border:1px solid transparent;border-radius:3px;text-transform:uppercase;}
+.nav-mobile a:hover{color:var(--cc);border-color:var(--cc);background:rgba(0,245,255,0.07);}
+
+/* ===== PAGES ===== */
+.page{display:none;min-height:100vh;padding-top:60px;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ===== HERO ===== */
+#page-home{display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(0,245,255,0.06) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(123,47,247,0.08) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 20%,rgba(255,0,110,0.06) 0%,transparent 60%);}
+.hero-content{text-align:center;position:relative;z-index:2;padding:40px 20px;}
+.hero-label{font-family:'Share Tech Mono';font-size:11px;color:var(--cpk);letter-spacing:4px;margin-bottom:16px;text-transform:uppercase;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.hero-title{font-family:'Orbitron';font-size:clamp(40px,8vw,90px);font-weight:900;line-height:1;color:var(--cc);text-shadow:0 0 40px rgba(0,245,255,0.6),0 0 80px rgba(0,245,255,0.2);margin-bottom:10px;animation:glitch 8s infinite;}
+@keyframes glitch{0%,94%,100%{transform:none;filter:none;}95%{transform:skewX(-1deg);filter:hue-rotate(10deg);}96%{transform:skewX(1deg) translateX(2px);filter:hue-rotate(-10deg);}97%{transform:none;}}
+.hero-sub{font-family:'Orbitron';font-size:clamp(14px,2.5vw,24px);color:var(--cpk);letter-spacing:4px;margin-bottom:8px;}
+.hero-school{font-family:'Rajdhani';font-size:clamp(15px,2vw,20px);color:var(--ts);letter-spacing:2px;margin-bottom:36px;}
+.hero-school span{color:var(--cy);}
+.hero-stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+.stat-box{border:1px solid rgba(0,245,255,0.3);background:rgba(0,245,255,0.04);padding:14px 24px;border-radius:4px;text-align:center;position:relative;}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cc),transparent);}
+.stat-num{font-family:'Orbitron';font-size:26px;font-weight:900;color:var(--cc);display:block;}
+.stat-lbl{font-size:10px;color:var(--ts);letter-spacing:2px;text-transform:uppercase;}
+.hero-cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+
+/* ===== MARQUEE ===== */
+.marquee-bar{background:rgba(0,245,255,0.05);border-top:1px solid rgba(0,245,255,0.12);border-bottom:1px solid rgba(0,245,255,0.12);overflow:hidden;white-space:nowrap;padding:9px 0;}
+.marquee-inner{display:inline-block;animation:marquee 35s linear infinite;font-family:'Share Tech Mono';font-size:11px;color:var(--cc);letter-spacing:2px;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== BUTTONS ===== */
+.btn-cyber{padding:11px 28px;font-family:'Orbitron';font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);display:inline-block;}
+.btn-primary{background:var(--cc);color:#000;}
+.btn-primary:hover{background:#fff;box-shadow:0 0 30px var(--cc);}
+.btn-outline{background:transparent;color:var(--cc);border:1px solid var(--cc);}
+.btn-outline:hover{background:rgba(0,245,255,0.1);box-shadow:0 0 20px rgba(0,245,255,0.3);}
+.btn-pink{background:var(--cpk);color:#fff;}
+.btn-pink:hover{background:#ff3399;box-shadow:0 0 20px var(--cpk);}
+.btn-sm{padding:8px 20px;font-family:'Orbitron';font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.2s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.btn-save{background:var(--cc);color:#000;}
+.btn-save:hover{background:#fff;box-shadow:0 0 20px var(--cc);}
+.btn-cancel{background:transparent;color:var(--ts);border:1px solid rgba(255,255,255,0.15);clip-path:none;border-radius:3px;padding:8px 20px;font-family:'Orbitron';font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.btn-cancel:hover{border-color:var(--cpk);color:var(--cpk);}
+.btn-danger{background:var(--cpk);color:#fff;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.btn-danger:hover{background:#ff3399;}
+
+/* ===== SECTION COMMON ===== */
+.section-wrap{padding:70px 20px;}
+.container{max-width:1200px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:50px;}
+.section-tag{font-family:'Share Tech Mono';font-size:10px;letter-spacing:4px;color:var(--cpk);text-transform:uppercase;margin-bottom:10px;display:block;}
+.section-title{font-family:'Orbitron';font-size:clamp(20px,4vw,38px);font-weight:900;color:var(--cc);text-shadow:0 0 20px rgba(0,245,255,0.4);margin-bottom:10px;}
+.section-line{width:80px;height:2px;margin:0 auto;background:linear-gradient(90deg,var(--cpk),var(--cc));}
+
+/* ===== CYBER PANEL ===== */
+.cyber-panel{background:rgba(13,21,41,0.85);border:1px solid rgba(0,245,255,0.2);border-radius:4px;position:relative;overflow:hidden;}
+.cyber-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cc),var(--cpu),transparent);}
+
+/* ===== CORNER DECO ===== */
+.cd{position:absolute;width:16px;height:16px;border-color:var(--cc);border-style:solid;}
+.cd-tl{top:8px;left:8px;border-width:1px 0 0 1px;}
+.cd-tr{top:8px;right:8px;border-width:1px 1px 0 0;}
+.cd-bl{bottom:8px;left:8px;border-width:0 0 1px 1px;}
+.cd-br{bottom:8px;right:8px;border-width:0 1px 1px 0;}
+
+/* ===== VISI MISI ===== */
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.vm-card{padding:28px;border-radius:4px;position:relative;overflow:hidden;}
+.vm-card.visi{border:1px solid rgba(0,245,255,0.4);background:rgba(0,245,255,0.03);}
+.vm-card.misi{border:1px solid rgba(255,0,110,0.4);background:rgba(255,0,110,0.03);}
+.vm-icon{font-size:36px;margin-bottom:12px;}
+.vm-label{font-family:'Orbitron';font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:6px;}
+.visi .vm-label{color:var(--cc);}
+.misi .vm-label{color:var(--cpk);}
+.vm-title{font-family:'Orbitron';font-size:17px;font-weight:700;margin-bottom:14px;color:var(--tp);}
+.vm-text{font-size:15px;line-height:1.7;color:var(--ts);}
+.misi-list{list-style:none;}
+.misi-list li{padding:7px 0;border-bottom:1px solid rgba(255,0,110,0.1);display:flex;gap:8px;font-size:14px;color:var(--ts);}
+.misi-list li::before{content:'⟫';color:var(--cpk);flex-shrink:0;}
+.edit-field{cursor:pointer;transition:background 0.2s;}
+.edit-field:hover{background:rgba(0,245,255,0.05);border-radius:3px;}
+.edit-field[contenteditable="true"]{outline:1px solid var(--cc);border-radius:3px;padding:4px;background:rgba(0,245,255,0.04);}
+
+/* ===== STRUKTUR ===== */
+.struktur-tree{display:flex;flex-direction:column;gap:32px;align-items:center;}
+.level{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;}
+.member-card{background:rgba(13,21,41,0.9);border:1px solid rgba(0,245,255,0.25);border-radius:6px;padding:16px;text-align:center;width:165px;position:relative;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.member-card:hover{border-color:var(--cc);box-shadow:0 0 20px rgba(0,245,255,0.2);transform:translateY(-3px);}
+.member-card.ketua{border-color:var(--cy);box-shadow:0 0 16px rgba(245,255,0,0.12);width:190px;}
+.member-card.ketua:hover{box-shadow:0 0 28px rgba(245,255,0,0.25);}
+.member-avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(0,245,255,0.35);}
+.member-card.ketua .member-avatar{width:88px;height:88px;border-color:var(--cy);box-shadow:0 0 14px rgba(245,255,0,0.25);}
+.member-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.av-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:24px;}
+.member-jabatan{font-family:'Share Tech Mono';font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;color:var(--cc);}
+.member-card.ketua .member-jabatan{color:var(--cy);}
+.member-name{font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--tp);margin-bottom:3px;}
+.member-kelas{font-size:11px;color:var(--ts);}
+.edit-ov{position:absolute;inset:0;background:rgba(0,245,255,0.07);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;border-radius:6px;}
+.member-card:hover .edit-ov{opacity:1;}
+.edit-ov span{font-family:'Share Tech Mono';font-size:9px;color:var(--cc);letter-spacing:1px;}
+.conn-v{width:2px;height:32px;background:linear-gradient(to bottom,var(--cc),transparent);margin:0 auto;}
+.bid-label{font-family:'Share Tech Mono';font-size:10px;color:var(--cpu);letter-spacing:3px;margin-bottom:16px;text-align:center;}
+
+/* ===== PROKER ===== */
+.proker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+.proker-card{border-radius:6px;padding:22px;border-left:3px solid var(--cg);background:rgba(0,255,136,0.025);border-top:1px solid rgba(0,255,136,0.12);border-right:1px solid rgba(0,255,136,0.08);border-bottom:1px solid rgba(0,255,136,0.08);transition:all 0.3s;position:relative;}
+.proker-card:hover{border-left-color:var(--cc);background:rgba(0,245,255,0.04);transform:translateX(4px);}
+.proker-num{font-family:'Orbitron';font-size:28px;font-weight:900;color:rgba(0,255,136,0.18);line-height:1;margin-bottom:6px;}
+.proker-name{font-family:'Orbitron';font-size:13px;font-weight:700;color:var(--cg);margin-bottom:7px;}
+.proker-desc{font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:10px;}
+.proker-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.proker-tag{font-family:'Share Tech Mono';font-size:9px;letter-spacing:1px;padding:2px 8px;border-radius:2px;background:rgba(0,255,136,0.1);color:var(--cg);border:1px solid rgba(0,255,136,0.2);}
+.proker-status{display:inline-block;font-family:'Share Tech Mono';font-size:9px;padding:2px 8px;border-radius:2px;letter-spacing:1px;}
+.status-selesai{background:rgba(0,255,136,0.15);color:var(--cg);border:1px solid rgba(0,255,136,0.3);}
+.status-berjalan{background:rgba(0,245,255,0.15);color:var(--cc);border:1px solid rgba(0,245,255,0.3);}
+.status-rencana{background:rgba(123,47,247,0.15);color:#b87fff;border:1px solid rgba(123,47,247,0.3);}
+.proker-edit-btn{position:absolute;top:10px;right:10px;background:transparent;border:1px solid rgba(0,245,255,0.2);color:var(--ts);font-size:10px;padding:3px 8px;border-radius:2px;cursor:pointer;font-family:'Share Tech Mono';letter-spacing:1px;transition:all 0.2s;}
+.proker-edit-btn:hover{border-color:var(--cc);color:var(--cc);}
+
+/* ===== DOKUMENTASI ===== */
+.docs-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;justify-content:center;}
+.filter-btn{padding:7px 18px;font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;background:transparent;color:var(--ts);border:1px solid rgba(255,255,255,0.1);border-radius:2px;cursor:pointer;transition:all 0.2s;}
+.filter-btn.active,.filter-btn:hover{color:var(--cc);border-color:var(--cc);background:rgba(0,245,255,0.07);}
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.doc-card{border-radius:6px;overflow:hidden;border:1px solid rgba(0,245,255,0.15);background:var(--cp);transition:all 0.3s;cursor:pointer;position:relative;}
+.doc-card:hover{border-color:var(--cc);box-shadow:0 0 18px rgba(0,245,255,0.15);transform:scale(1.02);}
+.doc-img-wrap{width:100%;height:170px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0d1529,#1a0f2e);display:flex;align-items:center;justify-content:center;}
+.doc-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.doc-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;}
+.doc-ph-icon{font-size:32px;opacity:0.4;}
+.doc-ph-lbl{font-family:'Share Tech Mono';font-size:9px;color:rgba(0,245,255,0.3);letter-spacing:2px;}
+.doc-info{padding:12px 14px;}
+.doc-cat{font-family:'Share Tech Mono';font-size:9px;letter-spacing:2px;margin-bottom:5px;}
+.doc-title{font-family:'Rajdhani';font-size:15px;font-weight:700;color:var(--tp);margin-bottom:3px;}
+.doc-date{font-size:11px;color:var(--ts);}
+.doc-actions{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:opacity 0.2s;}
+.doc-card:hover .doc-actions{opacity:1;}
+.doc-btn{background:rgba(0,0,0,0.7);border:1px solid var(--cc);color:var(--cc);font-size:9px;padding:3px 7px;border-radius:2px;cursor:pointer;font-family:'Share Tech Mono';letter-spacing:1px;}
+.doc-btn.del{border-color:var(--cpk);color:var(--cpk);}
+
+/* ===== EKSKUL ===== */
+.ekskul-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.ekskul-card{background:rgba(13,21,41,0.85);border:1px solid rgba(123,47,247,0.3);border-radius:6px;padding:24px;transition:all 0.3s;position:relative;overflow:hidden;}
+.ekskul-card:hover{border-color:var(--cpu);box-shadow:0 0 20px rgba(123,47,247,0.2);transform:translateY(-3px);}
+.ekskul-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cpu),transparent);}
+.ekskul-icon{font-size:40px;margin-bottom:12px;}
+.ekskul-name{font-family:'Orbitron';font-size:14px;font-weight:700;color:#b87fff;margin-bottom:6px;}
+.ekskul-desc{font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:10px;}
+.ekskul-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.ekskul-tag{font-family:'Share Tech Mono';font-size:9px;padding:2px 8px;border-radius:2px;background:rgba(123,47,247,0.12);color:#b87fff;border:1px solid rgba(123,47,247,0.25);letter-spacing:1px;}
+.ekskul-edit-btn{position:absolute;top:10px;right:10px;background:transparent;border:1px solid rgba(123,47,247,0.3);color:var(--ts);font-size:9px;padding:3px 7px;border-radius:2px;cursor:pointer;font-family:'Share Tech Mono';letter-spacing:1px;transition:all 0.2s;}
+.ekskul-edit-btn:hover{border-color:var(--cpu);color:#b87fff;}
+
+/* ===== PENGUMUMAN ===== */
+.pengumuman-list{display:flex;flex-direction:column;gap:16px;}
+.pengumuman-card{background:rgba(13,21,41,0.85);border:1px solid rgba(0,245,255,0.2);border-radius:6px;padding:22px 24px;position:relative;overflow:hidden;transition:all 0.3s;}
+.pengumuman-card:hover{border-color:var(--cc);box-shadow:0 0 16px rgba(0,245,255,0.1);}
+.pengumuman-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.pengumuman-card.penting::before{background:var(--cpk);}
+.pengumuman-card.info::before{background:var(--cc);}
+.pengumuman-card.kegiatan::before{background:var(--cg);}
+.pgm-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.pgm-badge{font-family:'Share Tech Mono';font-size:9px;padding:3px 10px;border-radius:2px;letter-spacing:1px;white-space:nowrap;}
+.badge-penting{background:rgba(255,0,110,0.15);color:var(--cpk);border:1px solid rgba(255,0,110,0.3);}
+.badge-info{background:rgba(0,245,255,0.12);color:var(--cc);border:1px solid rgba(0,245,255,0.25);}
+.badge-kegiatan{background:rgba(0,255,136,0.12);color:var(--cg);border:1px solid rgba(0,255,136,0.25);}
+.pgm-title{font-family:'Orbitron';font-size:14px;font-weight:700;color:var(--tp);margin-bottom:6px;flex:1;}
+.pgm-date{font-family:'Share Tech Mono';font-size:9px;color:var(--ts);letter-spacing:1px;white-space:nowrap;}
+.pgm-content{font-size:14px;color:var(--ts);line-height:1.7;}
+.pgm-actions{display:flex;gap:6px;margin-top:10px;}
+
+/* ===== PRESTASI ===== */
+.prestasi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.prestasi-card{background:rgba(13,21,41,0.85);border-radius:6px;padding:24px;position:relative;overflow:hidden;transition:all 0.3s;}
+.prestasi-card:hover{transform:translateY(-3px);}
+.prestasi-card.emas{border:1px solid rgba(245,255,0,0.4);box-shadow:0 0 12px rgba(245,255,0,0.08);}
+.prestasi-card.perak{border:1px solid rgba(192,192,192,0.4);box-shadow:0 0 12px rgba(192,192,192,0.08);}
+.prestasi-card.perunggu{border:1px solid rgba(205,127,50,0.4);box-shadow:0 0 12px rgba(205,127,50,0.08);}
+.prestasi-card.partisipasi{border:1px solid rgba(0,245,255,0.3);}
+.prestasi-medal{font-size:48px;margin-bottom:10px;display:block;}
+.prestasi-juara{font-family:'Orbitron';font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:6px;}
+.emas .prestasi-juara{color:var(--cy);}
+.perak .prestasi-juara{color:#c0c0c0;}
+.perunggu .prestasi-juara{color:#cd7f32;}
+.partisipasi .prestasi-juara{color:var(--cc);}
+.prestasi-nama{font-family:'Rajdhani';font-size:16px;font-weight:700;color:var(--tp);margin-bottom:4px;}
+.prestasi-event{font-size:13px;color:var(--ts);margin-bottom:4px;}
+.prestasi-tahun{font-family:'Share Tech Mono';font-size:10px;color:var(--ts);letter-spacing:2px;}
+.prestasi-edit-btn{position:absolute;top:10px;right:10px;background:transparent;border:1px solid rgba(0,245,255,0.2);color:var(--ts);font-size:9px;padding:3px 7px;border-radius:2px;cursor:pointer;font-family:'Share Tech Mono';letter-spacing:1px;transition:all 0.2s;}
+.prestasi-edit-btn:hover{border-color:var(--cc);color:var(--cc);}
+
+/* ===== ASPIRASI/KONTAK ===== */
+.aspirasi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.aspirasi-form{background:rgba(13,21,41,0.85);border:1px solid rgba(0,245,255,0.2);border-radius:6px;padding:28px;position:relative;}
+.aspirasi-form::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cc),transparent);}
+.aspirasi-box{display:flex;flex-direction:column;gap:24px;}
+.aspirasi-item{background:rgba(13,21,41,0.7);border:1px solid rgba(0,245,255,0.15);border-radius:6px;padding:18px;position:relative;overflow:hidden;transition:all 0.2s;}
+.aspirasi-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cpk);}
+.asp-nama{font-family:'Orbitron';font-size:12px;color:var(--cc);margin-bottom:4px;}
+.asp-tanggal{font-family:'Share Tech Mono';font-size:9px;color:var(--ts);margin-bottom:8px;letter-spacing:1px;}
+.asp-isi{font-size:13px;color:var(--ts);line-height:1.7;}
+.kontak-info{display:flex;flex-direction:column;gap:16px;}
+.kontak-item{display:flex;align-items:center;gap:14px;background:rgba(13,21,41,0.7);border:1px solid rgba(0,245,255,0.15);border-radius:6px;padding:16px 18px;}
+.kontak-icon{font-size:24px;width:44px;height:44px;background:rgba(0,245,255,0.08);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.kontak-label{font-family:'Share Tech Mono';font-size:9px;color:var(--ts);letter-spacing:2px;margin-bottom:3px;}
+.kontak-val{font-family:'Rajdhani';font-size:15px;font-weight:600;color:var(--tp);}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group{margin-bottom:14px;}
+.form-label{font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;color:var(--ts);margin-bottom:6px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 13px;background:rgba(0,245,255,0.04);border:1px solid rgba(0,245,255,0.25);border-radius:4px;color:var(--tp);font-family:'Rajdhani';font-size:14px;outline:none;transition:border-color 0.2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--cc);}
+.form-select{appearance:none;cursor:pointer;}
+.form-textarea{resize:vertical;min-height:90px;}
+.form-file-label{display:block;padding:10px;background:rgba(255,0,110,0.04);border:1px dashed rgba(255,0,110,0.35);border-radius:4px;color:var(--ts);font-family:'Share Tech Mono';font-size:10px;cursor:pointer;text-align:center;transition:all 0.2s;letter-spacing:1px;}
+.form-file-label:hover{border-color:var(--cpk);color:var(--cpk);}
+.img-preview{width:100%;border-radius:4px;max-height:140px;object-fit:cover;margin-top:8px;display:none;}
+.form-row{display:flex;gap:12px;}
+.form-row .form-group{flex:1;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.87);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.2s;backdrop-filter:blur(4px);}
+.modal-overlay.active{opacity:1;pointer-events:all;}
+.modal-box{background:var(--cp);border:1px solid var(--cc);border-radius:6px;padding:28px;width:100%;max-width:500px;position:relative;box-shadow:0 0 50px rgba(0,245,255,0.18);max-height:90vh;overflow-y:auto;}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cc),var(--cpk),transparent);}
+.modal-title{font-family:'Orbitron';font-size:14px;color:var(--cc);margin-bottom:18px;letter-spacing:2px;}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--ts);cursor:pointer;font-size:18px;line-height:1;transition:color 0.2s;}
+.modal-close:hover{color:var(--cpk);}
+.modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--cp);border:1px solid var(--cc);color:var(--cc);font-family:'Share Tech Mono';font-size:12px;letter-spacing:2px;padding:12px 24px;border-radius:4px;z-index:9999;transition:transform 0.3s;white-space:nowrap;box-shadow:0 0 20px rgba(0,245,255,0.3);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.error{border-color:var(--cpk);color:var(--cpk);box-shadow:0 0 20px rgba(255,0,110,0.3);}
+
+/* ===== EDIT BADGE ===== */
+.edit-badge{display:none;position:fixed;bottom:20px;right:20px;background:var(--cpk);color:#fff;font-family:'Orbitron';font-size:10px;font-weight:700;padding:8px 14px;border-radius:4px;z-index:8000;letter-spacing:2px;box-shadow:0 0 20px rgba(255,0,110,0.4);}
+.edit-badge.visible{display:block;}
+
+/* ===== FOOTER ===== */
+footer{background:var(--cd);border-top:1px solid rgba(0,245,255,0.2);padding:36px 20px;text-align:center;position:relative;z-index:1;}
+.footer-logo{font-family:'Orbitron';font-size:18px;color:var(--cc);margin-bottom:6px;text-shadow:0 0 16px rgba(0,245,255,0.5);}
+.footer-sub{font-family:'Rajdhani';font-size:13px;color:var(--ts);margin-bottom:18px;}
+.footer-line{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--cc),transparent);margin:16px auto;}
+.footer-copy{font-family:'Share Tech Mono';font-size:10px;color:rgba(255,255,255,0.18);letter-spacing:2px;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cb);}
+::-webkit-scrollbar-thumb{background:var(--cc);border-radius:2px;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:block;}
+  .vm-grid,.aspirasi-wrap{grid-template-columns:1fr;}
+  .hero-stats{gap:12px;}
+}
+@media(max-width:600px){
+  .member-card{width:130px;}
+  .member-card.ketua{width:150px;}
+  .ekskul-grid,.proker-grid,.prestasi-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-badge">OS</div>
+      OSIS <span>IHSANNIAT</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">HOME</a>
+      <a href="#" onclick="showPage('visi-misi')" id="nav-visi-misi">VISI & MISI</a>
+      <a href="#" onclick="showPage('struktur')" id="nav-struktur">STRUKTUR</a>
+      <a href="#" onclick="showPage('proker')" id="nav-proker">PROKER</a>
+      <a href="#" onclick="showPage('ekskul')" id="nav-ekskul">EKSKUL</a>
+      <a href="#" onclick="showPage('prestasi')" id="nav-prestasi">PRESTASI</a>
+      <a href="#" onclick="showPage('dokumentasi')" id="nav-dokumentasi">DOKUMENTASI</a>
+      <a href="#" onclick="showPage('pengumuman')" id="nav-pengumuman">PENGUMUMAN</a>
+      <a href="#" onclick="showPage('aspirasi')" id="nav-aspirasi">ASPIRASI</a>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileNav()">☰</button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#" onclick="showPage('home');closeMobileNav()">HOME</a>
+  <a href="#" onclick="showPage('visi-misi');closeMobileNav()">VISI & MISI</a>
+  <a href="#" onclick="showPage('struktur');closeMobileNav()">STRUKTUR</a>
+  <a href="#" onclick="showPage('proker');closeMobileNav()">PROKER</a>
+  <a href="#" onclick="showPage('ekskul');closeMobileNav()">EKSKUL</a>
+  <a href="#" onclick="showPage('prestasi');closeMobileNav()">PRESTASI</a>
+  <a href="#" onclick="showPage('dokumentasi');closeMobileNav()">DOKUMENTASI</a>
+  <a href="#" onclick="showPage('pengumuman');closeMobileNav()">PENGUMUMAN</a>
+  <a href="#" onclick="showPage('aspirasi');closeMobileNav()">ASPIRASI & KONTAK</a>
+</div>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div id="page-home" class="page active" style="display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label" style="animation:pulse 2s infinite">◈ ORGANISASI SISWA INTRA SEKOLAH ◈</div>
+    <h1 class="hero-title">OSIS</h1>
+    <div class="hero-sub">SMK IHSANNIAT</div>
+    <div class="hero-school">NGORO — <span>JOMBANG</span> — JAWA TIMUR</div>
+    <div class="hero-stats">
+      <div class="stat-box"><span class="stat-num" id="cnt-anggota">0</span><span class="stat-lbl">Anggota Aktif</span></div>
+      <div class="stat-box"><span class="stat-num" id="cnt-proker">0</span><span class="stat-lbl">Program Kerja</span></div>
+      <div class="stat-box"><span class="stat-num" id="cnt-ekskul">0</span><span class="stat-lbl">Ekstrakulikuler</span></div>
+      <div class="stat-box"><span class="stat-num" id="cnt-prestasi">0</span><span class="stat-lbl">Prestasi Diraih</span></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-cyber btn-primary" onclick="showPage('struktur')">LIHAT STRUKTUR</button>
+      <button class="btn-cyber btn-outline" onclick="showPage('proker')">PROGRAM KERJA</button>
+      <button class="btn-cyber" style="background:var(--cpk);color:#fff;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)" onclick="showPage('pengumuman')">PENGUMUMAN</button>
+    </div>
+  </div>
+  <div class="marquee-bar" style="width:100%;position:relative;z-index:2;margin-top:40px;">
+    <div class="marquee-inner">
+      ◈ OSIS SMK IHSANNIAT NGORO JOMBANG &nbsp;&nbsp;&nbsp; ⟫ BERSATU BERGERAK BERPRESTASI &nbsp;&nbsp;&nbsp; ◈ MASA BAKTI 2024/2025 &nbsp;&nbsp;&nbsp; ⟫ CERDAS · KREATIF · INOVATIF &nbsp;&nbsp;&nbsp; ◈ OSIS SMK IHSANNIAT NGORO JOMBANG &nbsp;&nbsp;&nbsp; ⟫ BERSATU BERGERAK BERPRESTASI &nbsp;&nbsp;&nbsp; ◈ MASA BAKTI 2024/2025 &nbsp;&nbsp;&nbsp; ⟫ CERDAS · KREATIF · INOVATIF &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: VISI MISI ==================== -->
+<div id="page-visi-misi" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ IDEOLOGI ORGANISASI</span>
+        <h2 class="section-title">VISI & MISI</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card visi">
+          <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+          <div class="vm-icon">👁</div>
+          <div class="vm-label">VISI</div>
+          <div class="vm-title edit-field" id="visi-title" onclick="enableEditField(this)">Generasi Unggul, Berkarakter & Berprestasi</div>
+          <p class="vm-text edit-field" id="visi-text" onclick="enableEditField(this)">Mewujudkan siswa SMK Ihsanniat Ngoro yang cerdas, beriman, bertakwa, berakhlak mulia, disiplin, kreatif, inovatif, dan mampu bersaing di era globalisasi dengan menjunjung tinggi nilai-nilai kebangsaan dan keislaman.</p>
+          <br>
+          <small style="font-family:'Share Tech Mono';font-size:9px;color:var(--ts);letter-spacing:1px;">// KLIK TEKS UNTUK EDIT LANGSUNG</small>
+        </div>
+        <div class="vm-card misi">
+          <div class="cd cd-tl" style="border-color:var(--cpk)"></div><div class="cd cd-br" style="border-color:var(--cpk)"></div>
+          <div class="vm-icon">🎯</div>
+          <div class="vm-label">MISI</div>
+          <div class="vm-title">Langkah Nyata Menuju Perubahan</div>
+          <ul class="misi-list" id="misi-list">
+            <li>Meningkatkan kualitas sumber daya siswa melalui kegiatan edukatif dan produktif</li>
+            <li>Menumbuhkan jiwa kepemimpinan dan rasa tanggung jawab dalam setiap kegiatan</li>
+            <li>Mengembangkan potensi seni, budaya, olahraga, dan keagamaan siswa</li>
+            <li>Mempererat persaudaraan dan solidaritas antar warga sekolah</li>
+            <li>Menjaga nama baik dan kehormatan sekolah di setiap lini kegiatan</li>
+            <li>Mewujudkan lingkungan sekolah yang aman, nyaman, dan kondusif</li>
+          </ul>
+          <br>
+          <button class="btn-cyber btn-outline" style="font-size:10px;padding:8px 16px;" onclick="openAddMisi()">+ TAMBAH MISI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: STRUKTUR ==================== -->
+<div id="page-struktur" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ KEPENGURUSAN 2024/2025</span>
+        <h2 class="section-title">STRUKTUR ORGANISASI</h2>
+        <div class="section-line"></div>
+        <p style="color:var(--ts);font-size:12px;margin-top:10px;font-family:'Share Tech Mono';letter-spacing:1px;">// KLIK KARTU PENGURUS UNTUK EDIT NAMA & FOTO</p>
+      </div>
+      <div class="struktur-tree">
+        <!-- PEMBINA -->
+        <div class="level">
+          <div class="member-card" style="border-color:rgba(245,255,0,0.4);background:rgba(245,255,0,0.025);width:200px" onclick="openEditMember('pembina')">
+            <div class="member-avatar" style="border-color:var(--cy);box-shadow:0 0 12px rgba(245,255,0,0.2);width:80px;height:80px" id="av-pembina">
+              <div class="av-ph" style="background:rgba(245,255,0,0.1)"><span>👨‍🏫</span></div>
+            </div>
+            <div class="member-jabatan" style="color:var(--cy)">PEMBINA OSIS</div>
+            <div class="member-name" id="name-pembina">Guru Pembina</div>
+            <div class="member-kelas" id="kelas-pembina">NIP. —</div>
+            <div class="edit-ov"><span>⟫ KLIK EDIT ⟫</span></div>
+          </div>
+        </div>
+        <div class="conn-v"></div>
+        <!-- KETUA -->
+        <div class="level">
+          <div class="member-card ketua" onclick="openEditMember('ketua')">
+            <div class="member-avatar" id="av-ketua"><div class="av-ph" style="background:linear-gradient(135deg,rgba(245,255,0,0.18),rgba(123,47,247,0.18))"><span style="font-size:28px">👑</span></div></div>
+            <div class="member-jabatan">KETUA OSIS</div>
+            <div class="member-name" id="name-ketua">Nama Ketua OSIS</div>
+            <div class="member-kelas" id="kelas-ketua">Kelas XII</div>
+            <div class="edit-ov"><span>⟫ KLIK EDIT ⟫</span></div>
+          </div>
+        </div>
+        <div class="conn-v"></div>
+        <!-- WAKIL KETUA -->
+        <div class="level">
+          <div class="member-card" onclick="openEditMember('wakil1')">
+            <div class="member-avatar" style="width:64px;height:64px" id="av-wakil1"><div class="av-ph" style="background:rgba(0,245,255,0.1);font-size:20px"><span>🤝</span></div></div>
+            <div class="member-jabatan">WAKIL KETUA I</div>
+            <div class="member-name" id="name-wakil1">Nama Wakil I</div>
+            <div class="member-kelas" id="kelas-wakil1">Kelas XI</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" onclick="openEditMember('wakil2')">
+            <div class="member-avatar" style="width:64px;height:64px" id="av-wakil2"><div class="av-ph" style="background:rgba(0,245,255,0.1);font-size:20px"><span>🤝</span></div></div>
+            <div class="member-jabatan">WAKIL KETUA II</div>
+            <div class="member-name" id="name-wakil2">Nama Wakil II</div>
+            <div class="member-kelas" id="kelas-wakil2">Kelas XI</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" onclick="openEditMember('sek1')" style="border-color:rgba(255,0,110,0.3)">
+            <div class="member-avatar" style="width:64px;height:64px;border-color:rgba(255,0,110,0.4)" id="av-sek1"><div class="av-ph" style="background:rgba(255,0,110,0.1);font-size:20px"><span>📋</span></div></div>
+            <div class="member-jabatan" style="color:var(--cpk)">SEKRETARIS I</div>
+            <div class="member-name" id="name-sek1">Nama Sekretaris I</div>
+            <div class="member-kelas" id="kelas-sek1">Kelas XI</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" onclick="openEditMember('sek2')" style="border-color:rgba(255,0,110,0.3)">
+            <div class="member-avatar" style="width:64px;height:64px;border-color:rgba(255,0,110,0.4)" id="av-sek2"><div class="av-ph" style="background:rgba(255,0,110,0.1);font-size:20px"><span>📋</span></div></div>
+            <div class="member-jabatan" style="color:var(--cpk)">SEKRETARIS II</div>
+            <div class="member-name" id="name-sek2">Nama Sekretaris II</div>
+            <div class="member-kelas" id="kelas-sek2">Kelas X</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" onclick="openEditMember('bend1')" style="border-color:rgba(0,255,136,0.3)">
+            <div class="member-avatar" style="width:64px;height:64px;border-color:rgba(0,255,136,0.4)" id="av-bend1"><div class="av-ph" style="background:rgba(0,255,136,0.1);font-size:20px"><span>💰</span></div></div>
+            <div class="member-jabatan" style="color:var(--cg)">BENDAHARA I</div>
+            <div class="member-name" id="name-bend1">Nama Bendahara I</div>
+            <div class="member-kelas" id="kelas-bend1">Kelas XI</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" onclick="openEditMember('bend2')" style="border-color:rgba(0,255,136,0.3)">
+            <div class="member-avatar" style="width:64px;height:64px;border-color:rgba(0,255,136,0.4)" id="av-bend2"><div class="av-ph" style="background:rgba(0,255,136,0.1);font-size:20px"><span>💰</span></div></div>
+            <div class="member-jabatan" style="color:var(--cg)">BENDAHARA II</div>
+            <div class="member-name" id="name-bend2">Nama Bendahara II</div>
+            <div class="member-kelas" id="kelas-bend2">Kelas X</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+        </div>
+        <div class="conn-v"></div>
+        <div class="bid-label">◈ KOORDINATOR BIDANG ◈</div>
+        <div class="level" style="gap:10px;">
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid1')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid1"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>📖</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">KEROKHANIAN</div>
+            <div class="member-name" id="name-bid1">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid1">Bidang 1</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid2')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid2"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>🎨</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">SENI BUDAYA</div>
+            <div class="member-name" id="name-bid2">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid2">Bidang 2</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid3')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid3"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>⚽</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">OLAHRAGA</div>
+            <div class="member-name" id="name-bid3">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid3">Bidang 3</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid4')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid4"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>🌿</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">LH & KOPSIS</div>
+            <div class="member-name" id="name-bid4">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid4">Bidang 4</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid5')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid5"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>🔬</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">IPTEK</div>
+            <div class="member-name" id="name-bid5">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid5">Bidang 5</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid6')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid6"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>🏛️</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">BELA NEGARA</div>
+            <div class="member-name" id="name-bid6">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid6">Bidang 6</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+          <div class="member-card" style="width:148px;border-color:rgba(123,47,247,0.3)" onclick="openEditMember('bid7')">
+            <div class="member-avatar" style="width:56px;height:56px;border-color:rgba(123,47,247,0.4)" id="av-bid7"><div class="av-ph" style="background:rgba(123,47,247,0.12);font-size:18px"><span>💻</span></div></div>
+            <div class="member-jabatan" style="color:#b87fff">HUMAS & INFO</div>
+            <div class="member-name" id="name-bid7">Koordinator</div>
+            <div class="member-kelas" id="kelas-bid7">Bidang 7</div>
+            <div class="edit-ov"><span>⟫ EDIT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PROKER ==================== -->
+<div id="page-proker" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ RENCANA AKSI 2024/2025</span>
+        <h2 class="section-title">PROGRAM KERJA</h2>
+        <div class="section-line"></div>
+      </div>
+      <div style="text-align:right;margin-bottom:20px;">
+        <button class="btn-cyber btn-outline" style="font-size:10px;padding:9px 20px;" onclick="openAddProker()">+ TAMBAH PROKER</button>
+      </div>
+      <div class="proker-grid" id="proker-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: EKSKUL ==================== -->
+<div id="page-ekskul" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ KEGIATAN EKSTRAKURIKULER</span>
+        <h2 class="section-title">EKSTRAKURIKULER</h2>
+        <div class="section-line"></div>
+      </div>
+      <div style="text-align:right;margin-bottom:20px;">
+        <button class="btn-cyber btn-outline" style="font-size:10px;padding:9px 20px;" onclick="openAddEkskul()">+ TAMBAH EKSKUL</button>
+      </div>
+      <div class="ekskul-grid" id="ekskul-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PRESTASI ==================== -->
+<div id="page-prestasi" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ CAPAIAN & PENGHARGAAN</span>
+        <h2 class="section-title">PRESTASI OSIS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div style="text-align:right;margin-bottom:20px;">
+        <button class="btn-cyber btn-outline" style="font-size:10px;padding:9px 20px;" onclick="openAddPrestasi()">+ TAMBAH PRESTASI</button>
+      </div>
+      <div class="prestasi-grid" id="prestasi-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: DOKUMENTASI ==================== -->
+<div id="page-dokumentasi" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ GALERI AKTIVITAS</span>
+        <h2 class="section-title">DOKUMENTASI KEGIATAN</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="docs-filter">
+        <button class="filter-btn active" onclick="filterDocs('all',this)">SEMUA</button>
+        <button class="filter-btn" onclick="filterDocs('keagamaan',this)">KEAGAMAAN</button>
+        <button class="filter-btn" onclick="filterDocs('olahraga',this)">OLAHRAGA</button>
+        <button class="filter-btn" onclick="filterDocs('seni',this)">SENI</button>
+        <button class="filter-btn" onclick="filterDocs('sosial',this)">SOSIAL</button>
+        <button class="filter-btn" onclick="filterDocs('pendidikan',this)">PENDIDIKAN</button>
+      </div>
+      <div class="docs-grid" id="docs-grid"></div>
+      <div style="text-align:center;margin-top:28px;">
+        <button class="btn-cyber btn-outline" style="font-size:10px;padding:10px 24px;" onclick="openAddDoc()">+ TAMBAH DOKUMENTASI</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PENGUMUMAN ==================== -->
+<div id="page-pengumuman" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ INFORMASI TERKINI</span>
+        <h2 class="section-title">PENGUMUMAN</h2>
+        <div class="section-line"></div>
+      </div>
+      <div style="text-align:right;margin-bottom:24px;">
+        <button class="btn-cyber btn-outline" style="font-size:10px;padding:9px 20px;" onclick="openAddPengumuman()">+ BUAT PENGUMUMAN</button>
+      </div>
+      <div class="pengumuman-list" id="pengumuman-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: ASPIRASI ==================== -->
+<div id="page-aspirasi" class="page">
+  <div class="section-wrap">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">◈ SUARA SISWA</span>
+        <h2 class="section-title">ASPIRASI & KONTAK</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="aspirasi-wrap">
+        <!-- FORM ASPIRASI -->
+        <div class="aspirasi-form">
+          <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+          <div class="section-title" style="font-size:18px;margin-bottom:18px;">Kirim Aspirasi</div>
+          <div class="form-group">
+            <label class="form-label">NAMA KAMU</label>
+            <input class="form-input" type="text" id="asp-nama" placeholder="Nama / Anonim">
+          </div>
+          <div class="form-group">
+            <label class="form-label">KELAS</label>
+            <input class="form-input" type="text" id="asp-kelas" placeholder="Contoh: XI TKJ 1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ASPIRASI / SARAN / KRITIK</label>
+            <textarea class="form-textarea" id="asp-isi" placeholder="Tulis aspirasi atau saranmu untuk OSIS..." style="min-height:110px;"></textarea>
+          </div>
+          <button class="btn-cyber btn-primary" style="font-size:11px;width:100%;text-align:center;" onclick="kirimAspirasi()">⟫ KIRIM ASPIRASI</button>
+        </div>
+        <!-- INFO KONTAK -->
+        <div>
+          <div class="section-title" style="font-size:18px;margin-bottom:18px;font-family:'Orbitron';color:var(--cc);">Hubungi Kami</div>
+          <div class="kontak-info">
+            <div class="kontak-item">
+              <div class="kontak-icon">🏫</div>
+              <div>
+                <div class="kontak-label">ALAMAT SEKOLAH</div>
+                <div class="kontak-val">Jl. Raya Ngoro, Kec. Ngoro, Kab. Jombang, Jawa Timur</div>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">📱</div>
+              <div>
+                <div class="kontak-label">INSTAGRAM OSIS</div>
+                <div class="kontak-val" id="kontak-ig">@osis.smkihsanniat</div>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">✉️</div>
+              <div>
+                <div class="kontak-label">EMAIL</div>
+                <div class="kontak-val" id="kontak-email">osis@smkihsanniat.sch.id</div>
+              </div>
+            </div>
+            <div class="kontak-item">
+              <div class="kontak-icon">🕐</div>
+              <div>
+                <div class="kontak-label">JAM LAYANAN</div>
+                <div class="kontak-val">Senin – Sabtu, 07.00 – 15.00 WIB</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="section-title" style="font-size:15px;margin-bottom:14px;font-family:'Orbitron';color:var(--cc);">Aspirasi Masuk</div>
+            <div class="aspirasi-box" id="aspirasi-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-logo">OSIS SMK IHSANNIAT</div>
+  <div class="footer-sub">Ngoro — Jombang — Jawa Timur | Masa Bakti 2024/2025</div>
+  <div style="display:flex;gap:16px;justify-content:center;margin:12px 0;flex-wrap:wrap;">
+    <button class="btn-cyber btn-outline" style="font-size:9px;padding:6px 14px;" onclick="showPage('visi-misi')">VISI MISI</button>
+    <button class="btn-cyber btn-outline" style="font-size:9px;padding:6px 14px;" onclick="showPage('struktur')">STRUKTUR</button>
+    <button class="btn-cyber btn-outline" style="font-size:9px;padding:6px 14px;" onclick="showPage('proker')">PROKER</button>
+    <button class="btn-cyber btn-outline" style="font-size:9px;padding:6px 14px;" onclick="showPage('dokumentasi')">DOKUMENTASI</button>
+  </div>
+  <div class="footer-line"></div>
+  <div class="footer-copy">© 2024 OSIS SMK IHSANNIAT NGORO JOMBANG — ALL RIGHTS RESERVED</div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- MODAL: EDIT MEMBER -->
+<div class="modal-overlay" id="modal-member">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-member')">✕</button>
+    <div class="modal-title">⟫ EDIT DATA PENGURUS</div>
+    <input type="hidden" id="edit-member-id">
+    <div class="form-group">
+      <label class="form-label">NAMA LENGKAP</label>
+      <input class="form-input" type="text" id="edit-name" placeholder="Masukkan nama lengkap...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">KELAS / NIP / JABATAN</label>
+      <input class="form-input" type="text" id="edit-kelas" placeholder="Contoh: Kelas XII TKJ 1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">UPLOAD FOTO</label>
+      <label class="form-file-label">
+        📷 KLIK UNTUK PILIH FOTO
+        <input type="file" id="edit-photo" accept="image/*" style="display:none" onchange="previewImg(this,'member-preview')">
+      </label>
+      <img id="member-preview" class="img-preview" alt="preview">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="saveMember()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-member')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT DOC -->
+<div class="modal-overlay" id="modal-doc">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-doc')">✕</button>
+    <div class="modal-title" id="modal-doc-title">⟫ TAMBAH DOKUMENTASI</div>
+    <input type="hidden" id="doc-edit-id" value="-1">
+    <div class="form-group">
+      <label class="form-label">JUDUL KEGIATAN</label>
+      <input class="form-input" type="text" id="doc-judul" placeholder="Nama kegiatan...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">KATEGORI</label>
+        <select class="form-select" id="doc-kategori">
+          <option value="keagamaan">Keagamaan</option>
+          <option value="olahraga">Olahraga</option>
+          <option value="seni">Seni</option>
+          <option value="sosial">Sosial</option>
+          <option value="pendidikan">Pendidikan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">TANGGAL</label>
+        <input class="form-input" type="date" id="doc-tanggal">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">FOTO DOKUMENTASI</label>
+      <label class="form-file-label">
+        📸 KLIK UNTUK UPLOAD FOTO
+        <input type="file" id="doc-photo" accept="image/*" style="display:none" onchange="previewImg(this,'doc-preview')">
+      </label>
+      <img id="doc-preview" class="img-preview" alt="preview">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="saveDoc()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-doc')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT PROKER -->
+<div class="modal-overlay" id="modal-proker">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-proker')">✕</button>
+    <div class="modal-title" id="modal-proker-title">⟫ TAMBAH PROGRAM KERJA</div>
+    <input type="hidden" id="proker-edit-id" value="-1">
+    <div class="form-group">
+      <label class="form-label">NAMA PROGRAM KERJA</label>
+      <input class="form-input" type="text" id="proker-nama" placeholder="Nama proker...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">DESKRIPSI</label>
+      <textarea class="form-textarea" id="proker-desc" placeholder="Deskripsi singkat proker..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">WAKTU PELAKSANAAN</label>
+        <input class="form-input" type="text" id="proker-waktu" placeholder="Contoh: AGUSTUS 2024">
+      </div>
+      <div class="form-group">
+        <label class="form-label">KATEGORI</label>
+        <input class="form-input" type="text" id="proker-kategori" placeholder="NASIONAL / RUTIN / dll">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">STATUS</label>
+      <select class="form-select" id="proker-status">
+        <option value="rencana">Rencana</option>
+        <option value="berjalan">Sedang Berjalan</option>
+        <option value="selesai">Selesai</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="saveProker()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-proker')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT EKSKUL -->
+<div class="modal-overlay" id="modal-ekskul">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-ekskul')">✕</button>
+    <div class="modal-title" id="modal-ekskul-title">⟫ TAMBAH EKSKUL</div>
+    <input type="hidden" id="ekskul-edit-id" value="-1">
+    <div class="form-group">
+      <label class="form-label">NAMA EKSKUL</label>
+      <input class="form-input" type="text" id="ekskul-nama" placeholder="Nama ekskul...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">DESKRIPSI</label>
+      <textarea class="form-textarea" id="ekskul-desc" placeholder="Deskripsi ekskul..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">IKON (EMOJI)</label>
+        <input class="form-input" type="text" id="ekskul-icon" placeholder="⚽ 🎸 🎭">
+      </div>
+      <div class="form-group">
+        <label class="form-label">JADWAL LATIHAN</label>
+        <input class="form-input" type="text" id="ekskul-jadwal" placeholder="Rabu & Jumat">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">PEMBINA</label>
+      <input class="form-input" type="text" id="ekskul-pembina" placeholder="Nama pembina...">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="saveEkskul()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-ekskul')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT PRESTASI -->
+<div class="modal-overlay" id="modal-prestasi">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-prestasi')">✕</button>
+    <div class="modal-title" id="modal-prestasi-title">⟫ TAMBAH PRESTASI</div>
+    <input type="hidden" id="prestasi-edit-id" value="-1">
+    <div class="form-group">
+      <label class="form-label">NAMA SISWA / TIM</label>
+      <input class="form-input" type="text" id="prestasi-nama" placeholder="Nama siswa atau tim...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">NAMA EVENT / LOMBA</label>
+      <input class="form-input" type="text" id="prestasi-event" placeholder="Nama lomba atau kejuaraan...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">JUARA / PENGHARGAAN</label>
+        <input class="form-input" type="text" id="prestasi-juara" placeholder="Juara 1 / Peserta dll">
+      </div>
+      <div class="form-group">
+        <label class="form-label">TAHUN</label>
+        <input class="form-input" type="text" id="prestasi-tahun" placeholder="2024">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">KATEGORI MEDALI</label>
+      <select class="form-select" id="prestasi-medal">
+        <option value="emas">🥇 Emas (Juara 1)</option>
+        <option value="perak">🥈 Perak (Juara 2)</option>
+        <option value="perunggu">🥉 Perunggu (Juara 3)</option>
+        <option value="partisipasi">🏅 Partisipasi / Penghargaan</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="savePrestasi()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-prestasi')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT PENGUMUMAN -->
+<div class="modal-overlay" id="modal-pengumuman">
+  <div class="modal-box">
+    <div class="cd cd-tl"></div><div class="cd cd-br"></div>
+    <button class="modal-close" onclick="closeModal('modal-pengumuman')">✕</button>
+    <div class="modal-title" id="modal-pgm-title">⟫ BUAT PENGUMUMAN</div>
+    <input type="hidden" id="pgm-edit-id" value="-1">
+    <div class="form-group">
+      <label class="form-label">JUDUL PENGUMUMAN</label>
+      <input class="form-input" type="text" id="pgm-judul" placeholder="Judul pengumuman...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">TIPE</label>
+        <select class="form-select" id="pgm-tipe">
+          <option value="penting">⚠ Penting</option>
+          <option value="info">ℹ Info</option>
+          <option value="kegiatan">📅 Kegiatan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">TANGGAL</label>
+        <input class="form-input" type="date" id="pgm-tanggal">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ISI PENGUMUMAN</label>
+      <textarea class="form-textarea" id="pgm-isi" placeholder="Isi pengumuman..." style="min-height:110px;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="savePengumuman()">⟫ SIMPAN</button>
+      <button class="btn-cancel" onclick="closeModal('modal-pengumuman')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD MISI -->
+<div class="modal-overlay" id="modal-misi">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-misi')">✕</button>
+    <div class="modal-title">⟫ TAMBAH MISI</div>
+    <div class="form-group">
+      <label class="form-label">POIN MISI</label>
+      <textarea class="form-textarea" id="misi-baru" placeholder="Tulis poin misi baru..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-save" onclick="saveMisi()">⟫ TAMBAH</button>
+      <button class="btn-cancel" onclick="closeModal('modal-misi')">BATAL</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<!-- EDIT BADGE -->
+<div class="edit-badge" id="edit-badge">✎ EDIT MODE AKTIF</div>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+var prokers = [
+  {id:1,nama:'MASA PENGENALAN LINGKUNGAN SEKOLAH',desc:'Pengenalan lingkungan, budaya, dan tata tertib sekolah bagi siswa baru kelas X.',waktu:'JULI 2024',kategori:'RUTIN',status:'selesai'},
+  {id:2,nama:'PERINGATAN HARI KEMERDEKAAN',desc:'Upacara, lomba-lomba kemerdekaan, dan kegiatan nasional dalam rangka HUT RI ke-79.',waktu:'AGUSTUS 2024',kategori:'NASIONAL',status:'selesai'},
+  {id:3,nama:'PEKAN OLAHRAGA SEKOLAH',desc:'Kompetisi olahraga antar kelas: futsal, voli, badminton, dan tarik tambang.',waktu:'SEPT 2024',kategori:'OLAHRAGA',status:'selesai'},
+  {id:4,nama:'PERINGATAN MAULID NABI',desc:'Kegiatan keagamaan, pengajian akbar, dan lomba islami dalam rangka Maulid Nabi SAW.',waktu:'SEPT 2024',kategori:'KEAGAMAAN',status:'selesai'},
+  {id:5,nama:'GELAR KARYA & SENI',desc:'Pameran karya siswa, pentas seni, dan kreativitas dari setiap jurusan dan ekskul.',waktu:'NOV 2024',kategori:'SENI',status:'selesai'},
+  {id:6,nama:'LATIHAN DASAR KEPEMIMPINAN',desc:'LDK untuk calon pengurus OSIS: kepemimpinan, manajemen organisasi, dan pembentukan karakter.',waktu:'OKT 2024',kategori:'KADERISASI',status:'selesai'},
+  {id:7,nama:'BAKTI SOSIAL',desc:'Kegiatan sosial kepada masyarakat sekitar, santunan anak yatim, dan bersih lingkungan.',waktu:'DES 2024',kategori:'SOSIAL',status:'selesai'},
+  {id:8,nama:'CLASS MEETING',desc:'Turnamen antar kelas pasca UAS: futsal, voli, cerdas cermat, dan permainan kreatif.',waktu:'DES 2024',kategori:'KOMPETISI',status:'berjalan'},
+  {id:9,nama:'STUDY TOUR',desc:'Kunjungan edukatif ke industri, universitas, atau objek wisata pendidikan.',waktu:'FEB 2025',kategori:'EDUKASI',status:'rencana'},
+  {id:10,nama:'ISRA MIRAJ',desc:'Peringatan Isra Miraj dengan ceramah agama, lomba islami, dan refleksi spiritual.',waktu:'JAN 2025',kategori:'KEAGAMAAN',status:'rencana'},
+  {id:11,nama:'WISUDA & PERPISAHAN',desc:'Acara wisuda dan perpisahan kelas XII yang meriah, berkesan, dan penuh kehangatan.',waktu:'MEI 2025',kategori:'AKHIR TAHUN',status:'rencana'},
+  {id:12,nama:'PEMILIHAN PENGURUS BARU',desc:'Sidang MPK, pemilihan ketua OSIS, dan regenerasi kepengurusan untuk masa bakti berikutnya.',waktu:'JUNI 2025',kategori:'KADERISASI',status:'rencana'},
+];
+
+var ekskuls = [
+  {id:1,nama:'Pramuka',desc:'Ekskul wajib yang membentuk jiwa kepemimpinan, disiplin, dan cinta alam. Kegiatan meliputi berkemah, PBB, dan kegiatan sosial.',icon:'⚜️',jadwal:'Sabtu, 13.00 – 16.00',pembina:'Kak Pembina Pramuka'},
+  {id:2,nama:'Futsal',desc:'Tim futsal sekolah yang aktif mengikuti berbagai turnamen tingkat kecamatan dan kabupaten.',icon:'⚽',jadwal:'Selasa & Kamis, 15.30 – 17.30',pembina:'Bpk. Pelatih Futsal'},
+  {id:3,nama:'Seni Tari',desc:'Ekskul seni tari tradisional dan modern, aktif tampil di berbagai acara sekolah dan luar sekolah.',icon:'💃',jadwal:'Rabu, 14.00 – 16.00',pembina:'Ibu Guru Seni'},
+  {id:4,nama:'Karya Ilmiah Remaja (KIR)',desc:'Wadah pengembangan minat riset dan ilmiah siswa. Menghasilkan karya-karya inovatif dan kreatif.',icon:'🔬',jadwal:'Jumat, 14.00 – 16.00',pembina:'Bpk. Guru IPA'},
+  {id:5,nama:'Paduan Suara',desc:'Kelompok vokal sekolah yang aktif tampil di berbagai kegiatan upacara, lomba, dan acara resmi.',icon:'🎵',jadwal:'Senin & Rabu, 14.00 – 16.00',pembina:'Ibu Guru Seni Musik'},
+  {id:6,nama:'Bola Voli',desc:'Tim voli putra dan putri yang rutin berlatih dan mengikuti kejuaraan antar sekolah se-kabupaten.',icon:'🏐',jadwal:'Selasa & Sabtu, 15.30 – 17.30',pembina:'Bpk. Pelatih Voli'},
+  {id:7,nama:'Rohis (Rohani Islam)',desc:'Ekskul keagamaan yang mengadakan kajian Islam, tadarus, dan kegiatan peringatan hari besar Islam.',icon:'☪️',jadwal:'Jumat, 12.30 – 14.00',pembina:'Bpk. Guru PAI'},
+  {id:8,nama:'Jurnalistik & Media',desc:'Ekskul penulisan, fotografi, dan media sosial sekolah. Mengelola buletin dan konten digital OSIS.',icon:'📰',jadwal:'Kamis, 14.00 – 16.00',pembina:'Ibu Guru B. Indonesia'},
+];
+
+var prestasis = [
+  {id:1,nama:'Tim Futsal SMK Ihsanniat',event:'Turnamen Futsal Pelajar Kab. Jombang 2024',juara:'Juara 1',tahun:'2024',medal:'emas'},
+  {id:2,nama:'Delegasi Pramuka',event:'Jambore Pramuka Tingkat Kabupaten',juara:'Juara 2',tahun:'2024',medal:'perak'},
+  {id:3,nama:'Tim Voli Putri',event:'Pekan Olahraga Pelajar Kec. Ngoro',juara:'Juara 3',tahun:'2024',medal:'perunggu'},
+  {id:4,nama:'Ahmad Fauzan',event:'Lomba Karya Ilmiah Remaja Kab. Jombang',juara:'Juara 1',tahun:'2024',medal:'emas'},
+  {id:5,nama:'Tim Paduan Suara',event:'Festival Seni Pelajar Tingkat Kabupaten',juara:'Juara 2',tahun:'2024',medal:'perak'},
+  {id:6,nama:'Delegasi OSIS',event:'Musda OSIS SMK Se-Jawa Timur',juara:'Peserta Terbaik',tahun:'2024',medal:'partisipasi'},
+];
+
+var docs = [
+  {id:1,judul:'Upacara HUT RI ke-79',kategori:'pendidikan',tanggal:'2024-08-17',img:null},
+  {id:2,judul:'Maulid Nabi Muhammad SAW',kategori:'keagamaan',tanggal:'2024-09-15',img:null},
+  {id:3,judul:'Pekan Olahraga Sekolah',kategori:'olahraga',tanggal:'2024-09-22',img:null},
+  {id:4,judul:'Gelar Seni & Kreativitas',kategori:'seni',tanggal:'2024-11-10',img:null},
+  {id:5,judul:'Bakti Sosial ke Panti Asuhan',kategori:'sosial',tanggal:'2024-12-05',img:null},
+  {id:6,judul:'Class Meeting Semester Ganjil',kategori:'olahraga',tanggal:'2024-12-20',img:null},
+  {id:7,judul:'Isra Miraj 1446 H',kategori:'keagamaan',tanggal:'2025-01-27',img:null},
+  {id:8,judul:'Latihan Dasar Kepemimpinan',kategori:'pendidikan',tanggal:'2025-02-10',img:null},
+];
+
+var pengumumans = [
+  {id:1,judul:'Pendaftaran Class Meeting Dibuka!',tipe:'kegiatan',tanggal:'2024-12-10',isi:'Pendaftaran Class Meeting Semester Ganjil 2024 resmi dibuka. Setiap kelas wajib mendaftarkan tim untuk cabang: Futsal, Voli, dan Cerdas Cermat. Daftarkan tim kamu ke sekretariat OSIS paling lambat 15 Desember 2024.'},
+  {id:2,judul:'Pengumuman Pemenang Lomba Maulid Nabi',tipe:'info',tanggal:'2024-09-18',isi:'Selamat kepada para pemenang lomba dalam rangka Peringatan Maulid Nabi Muhammad SAW 1446 H. Tropi dan hadiah dapat diambil di ruang OSIS mulai Senin, 23 September 2024.'},
+  {id:3,judul:'WAJIB BACA: Tata Tertib OSIS Terbaru',tipe:'penting',tanggal:'2024-08-05',isi:'Seluruh siswa wajib membaca dan memahami tata tertib OSIS yang telah diperbarui untuk tahun ajaran 2024/2025. Lembar tata tertib dapat diambil di sekretariat OSIS atau diunduh melalui grup kelas masing-masing.'},
+];
+
+var aspirasis = [];
+
+// ============================================================
+//  PAGE NAVIGATION
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a, .nav-mobile a').forEach(a => a.classList.remove('active'));
+  var pg = document.getElementById('page-' + name);
+  if (pg) pg.classList.add('active');
+  var nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('active');
+  window.scrollTo(0, 0);
+  // trigger counter if home
+  if (name === 'home') setTimeout(runCounters, 200);
+}
+
+function toggleMobileNav() {
+  document.getElementById('nav-mobile').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('nav-mobile').classList.remove('open');
+}
+
+// ============================================================
+//  TOAST
+// ============================================================
+function showToast(msg, isError) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+// ============================================================
+//  MODAL
+// ============================================================
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.modal-overlay').forEach(function(m) {
+  m.addEventListener('click', function(e){ if(e.target===m) m.classList.remove('active'); });
+});
+
+// ============================================================
+//  IMAGE PREVIEW
+// ============================================================
+function previewImg(input, previewId) {
+  var prev = document.getElementById(previewId);
+  if (input.files && input.files[0]) {
+    var r = new FileReader();
+    r.onload = function(e) { prev.src = e.target.result; prev.style.display = 'block'; };
+    r.readAsDataURL(input.files[0]);
+  }
+}
+
+// ============================================================
+//  COUNTERS
+// ============================================================
+function animCount(el, target, dur) {
+  if (!el) return;
+  dur = dur || 1400;
+  var start = 0;
+  var step = Math.max(1, Math.ceil(target / (dur / 40)));
+  var iv = setInterval(function() {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if (start >= target) clearInterval(iv);
+  }, 40);
+}
+function runCounters() {
+  animCount(document.getElementById('cnt-anggota'), 47);
+  animCount(document.getElementById('cnt-proker'), prokers.length);
+  animCount(document.getElementById('cnt-ekskul'), ekskuls.length);
+  animCount(document.getElementById('cnt-prestasi'), prestasis.length);
+}
+
+// ============================================================
+//  EDIT MEMBER
+// ============================================================
+function openEditMember(id) {
+  document.getElementById('edit-member-id').value = id;
+  document.getElementById('edit-name').value = (document.getElementById('name-'+id)||{}).textContent || '';
+  document.getElementById('edit-kelas').value = (document.getElementById('kelas-'+id)||{}).textContent || '';
+  document.getElementById('member-preview').style.display = 'none';
+  document.getElementById('edit-photo').value = '';
+  openModal('modal-member');
+}
+function saveMember() {
+  var id = document.getElementById('edit-member-id').value;
+  var name = document.getElementById('edit-name').value.trim();
+  var kelas = document.getElementById('edit-kelas').value.trim();
+  if (!name) { showToast('NAMA TIDAK BOLEH KOSONG!', true); return; }
+  var nameEl = document.getElementById('name-'+id);
+  var kelasEl = document.getElementById('kelas-'+id);
+  if (nameEl) nameEl.textContent = name;
+  if (kelasEl) kelasEl.textContent = kelas;
+  var photoFile = document.getElementById('edit-photo').files[0];
+  if (photoFile) {
+    var avEl = document.getElementById('av-'+id);
+    var r = new FileReader();
+    r.onload = function(e) {
+      if (avEl) avEl.innerHTML = '<img src="'+e.target.result+'" alt="'+name+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+    };
+    r.readAsDataURL(photoFile);
+  }
+  closeModal('modal-member');
+  showToast('✓ DATA PENGURUS DISIMPAN');
+}
+
+// ============================================================
+//  INLINE EDIT (VISI MISI)
+// ============================================================
+function enableEditField(el) {
+  if (el.contentEditable === 'true') return;
+  el.contentEditable = 'true';
+  el.focus();
+  document.getElementById('edit-badge').classList.add('visible');
+  setTimeout(function() {
+    function off(e) {
+      if (!el.contains(e.target)) {
+        el.contentEditable = 'false';
+        document.getElementById('edit-badge').classList.remove('visible');
+        document.removeEventListener('click', off);
+        showToast('✓ PERUBAHAN DISIMPAN');
+      }
+    }
+    document.addEventListener('click', off);
+  }, 100);
+}
+
+// ============================================================
+//  MISI
+// ============================================================
+function openAddMisi() { document.getElementById('misi-baru').value=''; openModal('modal-misi'); }
+function saveMisi() {
+  var isi = document.getElementById('misi-baru').value.trim();
+  if (!isi) { showToast('ISI MISI TIDAK BOLEH KOSONG!', true); return; }
+  var li = document.createElement('li');
+  li.textContent = isi;
+  document.getElementById('misi-list').appendChild(li);
+  closeModal('modal-misi');
+  showToast('✓ MISI DITAMBAHKAN');
+}
+
+// ============================================================
+//  DOKUMENTASI
+// ============================================================
+var CAT_ICONS = {keagamaan:'🕌',olahraga:'⚽',seni:'🎨',sosial:'🤲',pendidikan:'📚'};
+var CAT_COLORS = {keagamaan:'var(--cy)',olahraga:'var(--cg)',seni:'var(--cpk)',sosial:'var(--co)',pendidikan:'var(--cc)'};
+var currentDocFilter = 'all';
+
+function renderDocs(filter) {
+  filter = filter || currentDocFilter;
+  currentDocFilter = filter;
+  var grid = document.getElementById('docs-grid');
+  var list = filter === 'all' ? docs : docs.filter(function(d){ return d.kategori === filter; });
+  grid.innerHTML = list.map(function(d) {
+    return '<div class="doc-card" data-id="'+d.id+'">'
+      + '<div class="doc-img-wrap">'
+      + (d.img ? '<img src="'+d.img+'" alt="'+d.judul+'">' : '<div class="doc-ph"><div class="doc-ph-icon">'+(CAT_ICONS[d.kategori]||'📷')+'</div><div class="doc-ph-lbl">'+d.kategori.toUpperCase()+'</div></div>')
+      + '</div>'
+      + '<div class="doc-info">'
+      + '<div class="doc-cat" style="color:'+(CAT_COLORS[d.kategori]||'var(--cc)')+'">'+d.kategori.toUpperCase()+'</div>'
+      + '<div class="doc-title">'+d.judul+'</div>'
+      + '<div class="doc-date">'+formatDate(d.tanggal)+'</div>'
+      + '</div>'
+      + '<div class="doc-actions">'
+      + '<button class="doc-btn" onclick="event.stopPropagation();openEditDoc('+d.id+')">✎ EDIT</button>'
+      + '<button class="doc-btn del" onclick="event.stopPropagation();deleteDoc('+d.id+')">✕</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+function filterDocs(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderDocs(cat);
+}
+function openAddDoc() {
+  document.getElementById('modal-doc-title').textContent = '⟫ TAMBAH DOKUMENTASI';
+  document.getElementById('doc-edit-id').value = -1;
+  document.getElementById('doc-judul').value = '';
+  document.getElementById('doc-kategori').value = 'keagamaan';
+  document.getElementById('doc-tanggal').value = '';
+  document.getElementById('doc-photo').value = '';
+  document.getElementById('doc-preview').style.display = 'none';
+  openModal('modal-doc');
+}
+function openEditDoc(id) {
+  var d = docs.find(function(x){ return x.id === id; });
+  if (!d) return;
+  document.getElementById('modal-doc-title').textContent = '⟫ EDIT DOKUMENTASI';
+  document.getElementById('doc-edit-id').value = id;
+  document.getElementById('doc-judul').value = d.judul;
+  document.getElementById('doc-kategori').value = d.kategori;
+  document.getElementById('doc-tanggal').value = d.tanggal;
+  document.getElementById('doc-photo').value = '';
+  var prev = document.getElementById('doc-preview');
+  if (d.img) { prev.src = d.img; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
+  openModal('modal-doc');
+}
+function saveDoc() {
+  var judul = document.getElementById('doc-judul').value.trim();
+  var kategori = document.getElementById('doc-kategori').value;
+  var tanggal = document.getElementById('doc-tanggal').value;
+  if (!judul) { showToast('JUDUL TIDAK BOLEH KOSONG!', true); return; }
+  var editId = parseInt(document.getElementById('doc-edit-id').value);
+  var photoFile = document.getElementById('doc-photo').files[0];
+  function doSave(imgData) {
+    if (editId === -1) {
+      var newId = Math.max.apply(null, [0].concat(docs.map(function(d){return d.id;}))) + 1;
+      docs.push({id:newId,judul:judul,kategori:kategori,tanggal:tanggal,img:imgData||null});
+    } else {
+      var idx = docs.findIndex(function(d){return d.id===editId;});
+      if (idx > -1) docs[idx] = {id:editId,judul:judul,kategori:kategori,tanggal:tanggal,img:imgData!==undefined?imgData:docs[idx].img};
+    }
+    renderDocs();
+    closeModal('modal-doc');
+    showToast('✓ DOKUMENTASI DISIMPAN');
+  }
+  if (photoFile) {
+    var r = new FileReader();
+    r.onload = function(e){ doSave(e.target.result); };
+    r.readAsDataURL(photoFile);
+  } else { doSave(undefined); }
+}
+function deleteDoc(id) {
+  if (!confirm('Hapus dokumentasi ini?')) return;
+  docs = docs.filter(function(d){ return d.id !== id; });
+  renderDocs();
+  showToast('✓ DOKUMENTASI DIHAPUS');
+}
+
+// ============================================================
+//  PROKER
+// ============================================================
+function renderProker() {
+  var grid = document.getElementById('proker-grid');
+  grid.innerHTML = prokers.map(function(p, i) {
+    var statusClass = 'status-' + p.status;
+    var statusLabel = p.status === 'selesai' ? '✓ SELESAI' : p.status === 'berjalan' ? '▶ BERJALAN' : '◎ RENCANA';
+    return '<div class="proker-card">'
+      + '<button class="proker-edit-btn" onclick="openEditProker('+p.id+')">✎ EDIT</button>'
+      + '<button class="proker-edit-btn" style="right:60px;border-color:rgba(255,0,110,0.3);color:var(--cpk)" onclick="deleteProker('+p.id+')">✕</button>'
+      + '<div class="proker-num">'+(String(i+1).padStart(2,'0'))+'</div>'
+      + '<div class="proker-name">'+p.nama+'</div>'
+      + '<div class="proker-desc">'+p.desc+'</div>'
+      + '<div class="proker-meta"><span class="proker-tag">'+p.waktu+'</span><span class="proker-tag">'+p.kategori+'</span></div>'
+      + '<span class="proker-status '+statusClass+'">'+statusLabel+'</span>'
+      + '</div>';
+  }).join('');
+}
+function openAddProker() {
+  document.getElementById('modal-proker-title').textContent = '⟫ TAMBAH PROGRAM KERJA';
+  document.getElementById('proker-edit-id').value = -1;
+  document.getElementById('proker-nama').value = '';
+  document.getElementById('proker-desc').value = '';
+  document.getElementById('proker-waktu').value = '';
+  document.getElementById('proker-kategori').value = '';
+  document.getElementById('proker-status').value = 'rencana';
+  openModal('modal-proker');
+}
+function openEditProker(id) {
+  var p = prokers.find(function(x){ return x.id===id; });
+  if (!p) return;
+  document.getElementById('modal-proker-title').textContent = '⟫ EDIT PROGRAM KERJA';
+  document.getElementById('proker-edit-id').value = id;
+  document.getElementById('proker-nama').value = p.nama;
+  document.getElementById('proker-desc').value = p.desc;
+  document.getElementById('proker-waktu').value = p.waktu;
+  document.getElementById('proker-kategori').value = p.kategori;
+  document.getElementById('proker-status').value = p.status;
+  openModal('modal-proker');
+}
+function saveProker() {
+  var nama = document.getElementById('proker-nama').value.trim();
+  if (!nama) { showToast('NAMA PROKER TIDAK BOLEH KOSONG!', true); return; }
+  var editId = parseInt(document.getElementById('proker-edit-id').value);
+  var obj = {
+    id: editId === -1 ? Math.max.apply(null,[0].concat(prokers.map(function(p){return p.id;})))+1 : editId,
+    nama: nama,
+    desc: document.getElementById('proker-desc').value.trim(),
+    waktu: document.getElementById('proker-waktu').value.trim().toUpperCase(),
+    kategori: document.getElementById('proker-kategori').value.trim().toUpperCase(),
+    status: document.getElementById('proker-status').value
+  };
+  if (editId === -1) { prokers.push(obj); }
+  else { var idx=prokers.findIndex(function(p){return p.id===editId;}); if(idx>-1)prokers[idx]=obj; }
+  renderProker();
+  closeModal('modal-proker');
+  showToast('✓ PROKER DISIMPAN');
+}
+function deleteProker(id) {
+  if (!confirm('Hapus proker ini?')) return;
+  prokers = prokers.filter(function(p){ return p.id!==id; });
+  renderProker();
+  showToast('✓ PROKER DIHAPUS');
+}
+
+// ============================================================
+//  EKSKUL
+// ============================================================
+function renderEkskul() {
+  var grid = document.getElementById('ekskul-grid');
+  grid.innerHTML = ekskuls.map(function(e) {
+    return '<div class="ekskul-card">'
+      + '<button class="ekskul-edit-btn" onclick="openEditEkskul('+e.id+')">✎ EDIT</button>'
+      + '<div class="ekskul-icon">'+e.icon+'</div>'
+      + '<div class="ekskul-name">'+e.nama+'</div>'
+      + '<div class="ekskul-desc">'+e.desc+'</div>'
+      + '<div class="ekskul-meta">'
+      + '<span class="ekskul-tag">📅 '+e.jadwal+'</span>'
+      + '<span class="ekskul-tag">👨‍🏫 '+e.pembina+'</span>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+function openAddEkskul() {
+  document.getElementById('modal-ekskul-title').textContent = '⟫ TAMBAH EKSKUL';
+  document.getElementById('ekskul-edit-id').value = -1;
+  ['ekskul-nama','ekskul-desc','ekskul-icon','ekskul-jadwal','ekskul-pembina'].forEach(function(id){ document.getElementById(id).value=''; });
+  openModal('modal-ekskul');
+}
+function openEditEkskul(id) {
+  var e = ekskuls.find(function(x){ return x.id===id; });
+  if (!e) return;
+  document.getElementById('modal-ekskul-title').textContent = '⟫ EDIT EKSKUL';
+  document.getElementById('ekskul-edit-id').value = id;
+  document.getElementById('ekskul-nama').value = e.nama;
+  document.getElementById('ekskul-desc').value = e.desc;
+  document.getElementById('ekskul-icon').value = e.icon;
+  document.getElementById('ekskul-jadwal').value = e.jadwal;
+  document.getElementById('ekskul-pembina').value = e.pembina;
+  openModal('modal-ekskul');
+}
+function saveEkskul() {
+  var nama = document.getElementById('ekskul-nama').value.trim();
+  if (!nama) { showToast('NAMA EKSKUL TIDAK BOLEH KOSONG!', true); return; }
+  var editId = parseInt(document.getElementById('ekskul-edit-id').value);
+  var obj = {
+    id: editId===-1 ? Math.max.apply(null,[0].concat(ekskuls.map(function(e){return e.id;})))+1 : editId,
+    nama: nama,
+    desc: document.getElementById('ekskul-desc').value.trim(),
+    icon: document.getElementById('ekskul-icon').value.trim() || '⭐',
+    jadwal: document.getElementById('ekskul-jadwal').value.trim(),
+    pembina: document.getElementById('ekskul-pembina').value.trim()
+  };
+  if (editId===-1) { ekskuls.push(obj); }
+  else { var idx=ekskuls.findIndex(function(e){return e.id===editId;}); if(idx>-1)ekskuls[idx]=obj; }
+  renderEkskul();
+  closeModal('modal-ekskul');
+  showToast('✓ EKSKUL DISIMPAN');
+}
+
+// ============================================================
+//  PRESTASI
+// ============================================================
+var MEDAL_EMOJI = {emas:'🥇',perak:'🥈',perunggu:'🥉',partisipasi:'🏅'};
+function renderPrestasi() {
+  var grid = document.getElementById('prestasi-grid');
+  grid.innerHTML = prestasis.map(function(p) {
+    return '<div class="prestasi-card '+p.medal+'">'
+      + '<button class="prestasi-edit-btn" onclick="openEditPrestasi('+p.id+')">✎ EDIT</button>'
+      + '<span class="prestasi-medal">'+MEDAL_EMOJI[p.medal]+'</span>'
+      + '<div class="prestasi-juara">'+p.juara+'</div>'
+      + '<div class="prestasi-nama">'+p.nama+'</div>'
+      + '<div class="prestasi-event">'+p.event+'</div>'
+      + '<div class="prestasi-tahun">'+p.tahun+'</div>'
+      + '</div>';
+  }).join('');
+}
+function openAddPrestasi() {
+  document.getElementById('modal-prestasi-title').textContent = '⟫ TAMBAH PRESTASI';
+  document.getElementById('prestasi-edit-id').value = -1;
+  ['prestasi-nama','prestasi-event','prestasi-juara','prestasi-tahun'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('prestasi-medal').value = 'emas';
+  openModal('modal-prestasi');
+}
+function openEditPrestasi(id) {
+  var p = prestasis.find(function(x){ return x.id===id; });
+  if (!p) return;
+  document.getElementById('modal-prestasi-title').textContent = '⟫ EDIT PRESTASI';
+  document.getElementById('prestasi-edit-id').value = id;
+  document.getElementById('prestasi-nama').value = p.nama;
+  document.getElementById('prestasi-event').value = p.event;
+  document.getElementById('prestasi-juara').value = p.juara;
+  document.getElementById('prestasi-tahun').value = p.tahun;
+  document.getElementById('prestasi-medal').value = p.medal;
+  openModal('modal-prestasi');
+}
+function savePrestasi() {
+  var nama = document.getElementById('prestasi-nama').value.trim();
+  if (!nama) { showToast('NAMA TIDAK BOLEH KOSONG!', true); return; }
+  var editId = parseInt(document.getElementById('prestasi-edit-id').value);
+  var obj = {
+    id: editId===-1 ? Math.max.apply(null,[0].concat(prestasis.map(function(p){return p.id;})))+1 : editId,
+    nama: nama,
+    event: document.getElementById('prestasi-event').value.trim(),
+    juara: document.getElementById('prestasi-juara').value.trim(),
+    tahun: document.getElementById('prestasi-tahun').value.trim(),
+    medal: document.getElementById('prestasi-medal').value
+  };
+  if (editId===-1) { prestasis.push(obj); }
+  else { var idx=prestasis.findIndex(function(p){return p.id===editId;}); if(idx>-1)prestasis[idx]=obj; }
+  renderPrestasi();
+  closeModal('modal-prestasi');
+  showToast('✓ PRESTASI DISIMPAN');
+}
+
+// ============================================================
+//  PENGUMUMAN
+// ============================================================
+function renderPengumuman() {
+  var list = document.getElementById('pengumuman-list');
+  if (!pengumumans.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--ts);font-family:\'Share Tech Mono\';font-size:12px;letter-spacing:2px;">BELUM ADA PENGUMUMAN</div>';
+    return;
+  }
+  list.innerHTML = pengumumans.map(function(p) {
+    var badgeClass = 'badge-'+p.tipe;
+    var badgeLabel = p.tipe==='penting'?'⚠ PENTING':p.tipe==='info'?'ℹ INFO':'📅 KEGIATAN';
+    return '<div class="pengumuman-card '+p.tipe+'">'
+      + '<div class="pgm-header">'
+      + '<div><span class="pgm-badge '+badgeClass+'">'+badgeLabel+'</span><div class="pgm-title">'+p.judul+'</div></div>'
+      + '<div class="pgm-date">'+formatDate(p.tanggal)+'</div>'
+      + '</div>'
+      + '<div class="pgm-content">'+p.isi+'</div>'
+      + '<div class="pgm-actions">'
+      + '<button class="btn-sm" style="background:rgba(0,245,255,0.08);color:var(--cc);border:1px solid rgba(0,245,255,0.3);clip-path:none;border-radius:3px;font-family:\'Share Tech Mono\';font-size:9px;padding:5px 12px;cursor:pointer;" onclick="openEditPengumuman('+p.id+')">✎ EDIT</button>'
+      + '<button class="btn-sm" style="background:rgba(255,0,110,0.08);color:var(--cpk);border:1px solid rgba(255,0,110,0.3);clip-path:none;border-radius:3px;font-family:\'Share Tech Mono\';font-size:9px;padding:5px 12px;cursor:pointer;" onclick="deletePengumuman('+p.id+')">✕ HAPUS</button>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+function openAddPengumuman() {
+  document.getElementById('modal-pgm-title').textContent = '⟫ BUAT PENGUMUMAN';
+  document.getElementById('pgm-edit-id').value = -1;
+  document.getElementById('pgm-judul').value = '';
+  document.getElementById('pgm-tipe').value = 'info';
+  document.getElementById('pgm-tanggal').value = '';
+  document.getElementById('pgm-isi').value = '';
+  openModal('modal-pengumuman');
+}
+function openEditPengumuman(id) {
+  var p = pengumumans.find(function(x){ return x.id===id; });
+  if (!p) return;
+  document.getElementById('modal-pgm-title').textContent = '⟫ EDIT PENGUMUMAN';
+  document.getElementById('pgm-edit-id').value = id;
+  document.getElementById('pgm-judul').value = p.judul;
+  document.getElementById('pgm-tipe').value = p.tipe;
+  document.getElementById('pgm-tanggal').value = p.tanggal;
+  document.getElementById('pgm-isi').value = p.isi;
+  openModal('modal-pengumuman');
+}
+function savePengumuman() {
+  var judul = document.getElementById('pgm-judul').value.trim();
+  var isi = document.getElementById('pgm-isi').value.trim();
+  if (!judul || !isi) { showToast('JUDUL DAN ISI WAJIB DIISI!', true); return; }
+  var editId = parseInt(document.getElementById('pgm-edit-id').value);
+  var obj = {
+    id: editId===-1 ? Math.max.apply(null,[0].concat(pengumumans.map(function(p){return p.id;})))+1 : editId,
+    judul: judul,
+    tipe: document.getElementById('pgm-tipe').value,
+    tanggal: document.getElementById('pgm-tanggal').value,
+    isi: isi
+  };
+  if (editId===-1) { pengumumans.unshift(obj); }
+  else { var idx=pengumumans.findIndex(function(p){return p.id===editId;}); if(idx>-1)pengumumans[idx]=obj; }
+  renderPengumuman();
+  closeModal('modal-pengumuman');
+  showToast('✓ PENGUMUMAN DISIMPAN');
+}
+function deletePengumuman(id) {
+  if (!confirm('Hapus pengumuman ini?')) return;
+  pengumumans = pengumumans.filter(function(p){ return p.id!==id; });
+  renderPengumuman();
+  showToast('✓ PENGUMUMAN DIHAPUS');
+}
+
+// ============================================================
+//  ASPIRASI
+// ============================================================
+function renderAspirasi() {
+  var box = document.getElementById('aspirasi-box');
+  if (!aspirasis.length) {
+    box.innerHTML = '<div style="color:var(--ts);font-family:\'Share Tech Mono\';font-size:11px;letter-spacing:1px;padding:16px 0;">// BELUM ADA ASPIRASI MASUK</div>';
+    return;
+  }
+  box.innerHTML = aspirasis.slice().reverse().map(function(a) {
+    return '<div class="aspirasi-item">'
+      + '<div class="asp-nama">'+a.nama+(a.kelas?' — '+a.kelas:'')+'</div>'
+      + '<div class="asp-tanggal">'+formatDate(a.tanggal)+'</div>'
+      + '<div class="asp-isi">'+a.isi+'</div>'
+      + '</div>';
+  }).join('');
+}
+function kirimAspirasi() {
+  var nama = document.getElementById('asp-nama').value.trim() || 'Anonim';
+  var kelas = document.getElementById('asp-kelas').value.trim();
+  var isi = document.getElementById('asp-isi').value.trim();
+  if (!isi) { showToast('ISI ASPIRASI TIDAK BOLEH KOSONG!', true); return; }
+  aspirasis.push({nama:nama,kelas:kelas,isi:isi,tanggal:new Date().toISOString().split('T')[0]});
+  document.getElementById('asp-nama').value = '';
+  document.getElementById('asp-kelas').value = '';
+  document.getElementById('asp-isi').value = '';
+  renderAspirasi();
+  showToast('✓ ASPIRASI BERHASIL DIKIRIM! TERIMA KASIH');
+}
+
+// ============================================================
+//  UTILS
+// ============================================================
+function formatDate(str) {
+  if (!str) return '—';
+  var d = new Date(str);
+  return d.toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'});
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+renderProker();
+renderEkskul();
+renderPrestasi();
+renderDocs();
+renderPengumuman();
+renderAspirasi();
+setTimeout(runCounters, 300);
+</script>
+</body>
+</html>
